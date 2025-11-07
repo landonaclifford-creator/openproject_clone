@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Projects</h2>
+{% if projects %}
+  <div class="project-list">
+    {% for project in projects %}
+      <div class="card">
+        <h3><a href="/projects/{{ project.id }}">{{ project.name }}</a></h3>
+        <p>{{ project.description }}</p>
+        <p>
+          <a href="/projects/{{ project.id }}" class="btn">View Board</a>
+          <a href="/projects/{{ project.id }}/gantt" class="btn secondary">Gantt View</a>
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No projects yet. <a href="/projects/new">Create one</a> to get started.</p>
+{% endif %}
+{% endblock %}

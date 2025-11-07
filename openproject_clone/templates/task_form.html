@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Edit Task &ndash; {{ task.title }}</h2>
+<form action="/tasks/{{ task.id }}/update" method="get" class="form">
+  <input type="hidden" name="project_id" value="{{ task.project_id }}" />
+  <div class="form-group">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ task.title }}" required />
+  </div>
+  <div class="form-group">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3">{{ task.description }}</textarea>
+  </div>
+  <div class="form-group">
+    <label for="status_task">Status</label>
+    <select id="status_task" name="status_task">
+      <option value="To Do" {% if task.status == 'To Do' %}selected{% endif %}>To Do</option>
+      <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+      <option value="Done" {% if task.status == 'Done' %}selected{% endif %}>Done</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="start_date">Start Date</label>
+    <input type="date" id="start_date" name="start_date" value="{{ task.start_date }}" />
+  </div>
+  <div class="form-group">
+    <label for="end_date">End Date</label>
+    <input type="date" id="end_date" name="end_date" value="{{ task.end_date }}" />
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn">Save</button>
+    <a href="/projects/{{ project.id }}" class="btn secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

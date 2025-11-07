@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ project.name }} &ndash; Gantt View</h2>
+<p>{{ project.description }}</p>
+{% if not tasks %}
+  <p>No tasks with valid start and end dates to display.</p>
+  <p><a href="/projects/{{ project.id }}">Back to Board</a></p>
+{% else %}
+  <div class="gantt-info">
+    <p>Timeline: {{ min_date }} – {{ max_date }}</p>
+    <p><a href="/projects/{{ project.id }}">Back to Board</a></p>
+  </div>
+  <div class="gantt-chart">
+    {% for task in tasks %}
+      <div class="gantt-row">
+        <div class="task-title">{{ task.title }}</div>
+        <div class="bar-container">
+          <div class="bar" style="left: {{ task.left_pct }}%; width: {{ task.width_pct }}%;">
+            {{ task.start_date }} – {{ task.end_date }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}
